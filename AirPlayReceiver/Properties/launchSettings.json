@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "AirPlayReceiver (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "AirPlayReceiver (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

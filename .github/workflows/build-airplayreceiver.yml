@@ -1,0 +1,41 @@
+name: build-airplayreceiver
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore .\AirPlayReceiver\AirPlayReceiver.csproj -p:Platform=x64
+
+      - name: Build
+        run: dotnet build .\AirPlayReceiver\AirPlayReceiver.csproj -c Release -p:Platform=x64 --no-restore
+
+      - name: Publish unpackaged app
+        run: dotnet publish .\AirPlayReceiver\AirPlayReceiver.csproj -c Release -p:Platform=x64 --no-build -o .\artifacts\AirPlayReceiver\win-x64
+
+      - name: Upload win-x64 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AirPlayReceiver-win-x64
+          path: artifacts/AirPlayReceiver/win-x64

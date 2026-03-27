@@ -1,0 +1,30 @@
+# User-local tooling
+.agent/
+.vs/
+*.suo
+*.user
+*.userosscache
+*.rsuser
+*.sln.docstates
+
+# .NET and WinUI build output
+**/bin/
+**/obj/
+**/AppPackages/
+**/BundleArtifacts/
+**/TestResults/
+*.appxbundle
+*.appxupload
+*.msix
+*.msixbundle
+*.msixupload
+*.nupkg
+
+# Local diagnostics
+*.log
+AirPlayReceiver/build-diag.txt
+artifacts/
+
+# Local backend checkout and installed binaries
+third_party/UxPlay/
+tools/uxplay/
