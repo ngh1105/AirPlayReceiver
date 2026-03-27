@@ -1,3 +1,6 @@
+using AirPlayReceiver.ViewModels;
+using Microsoft.UI.Xaml;
+
 namespace AirPlayReceiver;
 
 public partial class App : Application
@@ -20,6 +23,8 @@ public partial class App : Application
     public NetworkInfoService NetworkInfoService { get; }
 
     public UxPlayService UxPlayService { get; }
+
+    public MainWindow? MainWindowInstance => mainWindow;
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
