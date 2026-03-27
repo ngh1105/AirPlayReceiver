@@ -1,0 +1,19 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <InstallerVersion Condition="'$(InstallerVersion)' == ''">1.0.1</InstallerVersion>
+    <AppPublishDir Condition="'$(AppPublishDir)' == ''">$(MSBuildThisFileDirectory)..\..\artifacts\installer-layout\app</AppPublishDir>
+    <OutputName>AirPlayReceiver-x64</OutputName>
+    <SuppressIces>ICE03</SuppressIces>
+    <DefineConstants>InstallerVersion=$(InstallerVersion);ProductName=AirPlayReceiver;ProductManufacturer=ngh1105;AppPublishDir=$(AppPublishDir)</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="6.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <BindPath Include="$(AppPublishDir)" Id="PublishDir" />
+  </ItemGroup>
+</Project>

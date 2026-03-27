@@ -107,8 +107,8 @@ public sealed class MainWindow : Window
         scriptPathBox.Background = new SolidColorBrush(Windows.UI.Color.FromArgb(10, 255, 255, 255));
         setupPanel.Children.Add(scriptPathBox);
         setupPanel.Children.Add(HorizontalButtons(
-            ActionButton("Run setup script", RunSetupScriptButton_Click, isPrimary: true),
-            ActionButton("Open script location", OpenSetupScriptButton_Click)));
+            ActionButton("Run setup script", RunSetupScriptButton_Click, isPrimary: true, isEnabledPropertyName: "HasSetupScript"),
+            ActionButton("Open script location", OpenSetupScriptButton_Click, isEnabledPropertyName: "HasSetupScript")));
         sessionPanel.Children.Add(setupPanel);
 
         var actionsCard = CreateCard(null, sessionPanel);
@@ -292,13 +292,23 @@ public sealed class MainWindow : Window
         return button;
     }
 
-    private static Button ActionButton(string content, RoutedEventHandler handler, bool isPrimary = false)
+    private static Button ActionButton(
+        string content,
+        RoutedEventHandler handler,
+        bool isPrimary = false,
+        string? isEnabledPropertyName = null)
     {
         var button = new Button { Content = content, CornerRadius = new CornerRadius(8) };
         if (isPrimary)
         {
             button.Style = (Style)Application.Current.Resources["AccentButtonStyle"];
         }
+
+        if (!string.IsNullOrWhiteSpace(isEnabledPropertyName))
+        {
+            button.SetBinding(Button.IsEnabledProperty, OneWay(isEnabledPropertyName));
+        }
+
         button.Click += handler;
         return button;
     }

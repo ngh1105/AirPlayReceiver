@@ -1,0 +1,23 @@
+<Wix
+    xmlns="http://wixtoolset.org/schemas/v4/wxs"
+    xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+    <Bundle
+        Name="AirPlayReceiver Setup"
+        Manufacturer="$(ProductManufacturer)"
+        Version="$(InstallerVersion)"
+        UpgradeCode="{C48B7F4D-4A31-4908-A5F3-24D4D5DE6E5C}"
+        AboutUrl="https://github.com/ngh1105/AirPlayReceiver"
+        Compressed="yes"
+        DisableModify="yes">
+        <bal:Condition Condition="VersionNT64" Message="AirPlayReceiver Setup requires 64-bit Windows." />
+
+        <BootstrapperApplication>
+            <bal:WixStandardBootstrapperApplication Theme="rtfLicense" LicenseFile="..\License.rtf" />
+        </BootstrapperApplication>
+
+        <Chain>
+            <MsiPackage Id="BonjourRuntime" SourceFile="$(BonjourInstallerPath)" Visible="no" />
+            <MsiPackage Id="AirPlayReceiverMsi" SourceFile="$(AppInstallerPath)" Visible="no" />
+        </Chain>
+    </Bundle>
+</Wix>

@@ -28,9 +28,15 @@ public partial class MainViewModel : BaseViewModel, IDisposable
         DeviceName = "Room Display";
         UseLowLatencyMirror = true;
         PreferDirect3D12Sink = true;
-        SetupScriptPath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "scripts", "setup-uxplay.ps1"));
+        var preferredBackendPath = ResolvePreferredBackendPath();
+        var setupScriptCandidate = ResolveSetupScriptCandidate();
+
+        RecommendedBackendPath = preferredBackendPath ?? UxPlayService.DefaultInstalledPath;
         SettingsFilePath = settingsService.SettingsFilePath;
-        RecommendedBackendPath = UxPlayService.DefaultInstalledPath;
+        HasSetupScript = !string.IsNullOrWhiteSpace(setupScriptCandidate);
+        SetupScriptPath = HasSetupScript
+            ? setupScriptCandidate
+            : "Bundled runtime included. No setup script is required.";
         StatusTitle = "Backend required";
         StatusMessage = "Select uxplay.exe or run the setup script before starting the receiver.";
         PrimaryEndpoint = "Detecting network...";
@@ -100,6 +106,9 @@ public partial class MainViewModel : BaseViewModel, IDisposable
 
     [ObservableProperty]
     public partial string RecommendedBackendPath { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool HasSetupScript { get; set; }
 
     public string AdvertisedDeviceName => AppendHostName
         ? $"{DeviceName}@{Environment.MachineName}"
@@ -384,6 +393,27 @@ public partial class MainViewModel : BaseViewModel, IDisposable
             Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "tools", "ucrt64", "bin", "uxplay.exe")),
             Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "tools", "uxplay", "uxplay.exe"))
         ];
+    }
+
+    private static string? ResolvePreferredBackendPath()
+    {
+        foreach (var bundledPath in GetBundledBackendCandidates())
+        {
+            if (File.Exists(bundledPath))
+            {
+                return bundledPath;
+            }
+        }
+
+        return null;
+    }
+
+    private static string ResolveSetupScriptCandidate()
+    {
+        var workspaceScript = Path.GetFullPath(
+            Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "scripts", "setup-uxplay.ps1"));
+
+        return File.Exists(workspaceScript) ? workspaceScript : string.Empty;
     }
 
     private void RefreshBackendState()

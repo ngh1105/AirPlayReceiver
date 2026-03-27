@@ -51,6 +51,21 @@ powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish-po
 
 That script publishes the WinUI app, bundles the local `UxPlay` runtime under `tools\ucrt64`, and creates a zip in `artifacts\`.
 
+## MSI and Setup installer
+
+Build Windows installer artifacts:
+
+```powershell
+powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1
+```
+
+That produces:
+
+- `artifacts\installers\AirPlayReceiver-x64.msi`
+- `artifacts\installers\AirPlayReceiver-Setup-x64.exe`
+
+Use the `Setup` EXE for end users because it can install both the app and the Bonjour runtime in one flow. The plain MSI is better suited to managed deployment scenarios. The installer is machine-wide, so Windows will prompt for administrator permission during setup.
+
 ## Source notes
 
 - UxPlay README and Windows build instructions:

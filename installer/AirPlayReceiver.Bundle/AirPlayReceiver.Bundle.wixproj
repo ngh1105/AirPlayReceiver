@@ -1,0 +1,15 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <PropertyGroup>
+    <OutputType>Bundle</OutputType>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <InstallerVersion Condition="'$(InstallerVersion)' == ''">1.0.1</InstallerVersion>
+    <AppInstallerPath Condition="'$(AppInstallerPath)' == ''">$(MSBuildThisFileDirectory)..\..\artifacts\installers\AirPlayReceiver-x64.msi</AppInstallerPath>
+    <BonjourInstallerPath Condition="'$(BonjourInstallerPath)' == ''">C:\Program Files\Bonjour SDK\Installer\Bonjour64.msi</BonjourInstallerPath>
+    <OutputName>AirPlayReceiver-Setup-x64</OutputName>
+    <DefineConstants>InstallerVersion=$(InstallerVersion);ProductManufacturer=ngh1105;AppInstallerPath=$(AppInstallerPath);BonjourInstallerPath=$(BonjourInstallerPath)</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.BootstrapperApplications.wixext" Version="6.0.2" />
+  </ItemGroup>
+</Project>
